@@ -1,0 +1,128 @@
+{
+  "algorithm": "SoftVoting",
+  "run_id": "fd81afda6ebcb7ea",
+  "best_parameters": {
+    "rf_weight": 0.25
+  },
+  "best_oof_macro_f1": 0.7722346912024802,
+  "train_macro_f1": 0.84664108068119,
+  "train_recall_esi_5": 0.5237819025522041,
+  "validation_metrics": {
+    "macro_f1": 0.7683996652075683,
+    "macro_recall": 0.7622832697391149,
+    "roc_auc_macro_ovr": 0.9606726630638829,
+    "accuracy": 0.8649039926851569,
+    "recall_esi_1": 0.9647887323943662,
+    "recall_esi_2": 0.9629337539432177,
+    "per_class": {
+      "1": {
+        "precision": 0.9927536231884058,
+        "recall": 0.9647887323943662,
+        "f1-score": 0.9785714285714285,
+        "support": 142.0
+      },
+      "2": {
+        "precision": 0.994299674267101,
+        "recall": 0.9629337539432177,
+        "f1-score": 0.9783653846153846,
+        "support": 2536.0
+      },
+      "3": {
+        "precision": 0.9311765603540363,
+        "recall": 0.9792970630717381,
+        "f1-score": 0.954630788485607,
+        "support": 6231.0
+      },
+      "4": {
+        "precision": 0.795369211514393,
+        "recall": 0.7323537885335638,
+        "f1-score": 0.7625618719064047,
+        "support": 3471.0
+      },
+      "5": {
+        "precision": 0.16389244558258642,
+        "recall": 0.17204301075268819,
+        "f1-score": 0.1678688524590164,
+        "support": 744.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        137,
+        1,
+        4,
+        0,
+        0
+      ],
+      [
+        0,
+        2442,
+        94,
+        0,
+        0
+      ],
+      [
+        1,
+        13,
+        6102,
+        97,
+        18
+      ],
+      [
+        0,
+        0,
+        294,
+        2542,
+        635
+      ],
+      [
+        0,
+        0,
+        59,
+        557,
+        128
+      ]
+    ],
+    "rows": 13124
+  },
+  "decision_tuning": {
+    "source": "train_oof_cv",
+    "objective": "macro_f1",
+    "argmax_macro_f1": 0.7604454902108392,
+    "tuned_macro_f1": 0.7722346912024802,
+    "class_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_weights": [
+      0.7071067811865476,
+      0.6484197773255048,
+      1.5422108254079407,
+      1.0905077326652577,
+      1.0
+    ],
+    "multiplier_bounds": [
+      0.5,
+      2.0
+    ],
+    "probability_calibrated": false
+  },
+  "probability_calibrated": false,
+  "selection_source": "train_oof_cv_only; validation untouched during tuning",
+  "base_artifact_sha256": {
+    "RandomForest": "564c68690e78ee8fc86ef3c00c3c8f94d6279b31d66acb32730adf4d8dfb9747",
+    "XGBoost": "a3823d92845da1a297ea2cfaad98fa5e1c0535a82399e3a74fdf985fdda95be9"
+  },
+  "artifact": {
+    "file": "models/SoftVoting.joblib",
+    "sha256": "817aa40374a142dabbdae4a7ae408b1fd838c21001a2888162a4f57894ed3420"
+  },
+  "cv_results": {
+    "file": "SoftVoting_oof_search.csv",
+    "sha256": "378bbe67a2f6cb279cd7c71d68159583591d0003cbf8a57c3cd05d784c641b6c",
+    "stage": "train_oof_cv"
+  }
+}

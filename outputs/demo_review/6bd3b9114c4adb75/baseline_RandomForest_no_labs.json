@@ -1,0 +1,200 @@
+{
+  "template_model": "baseline_RandomForest",
+  "algorithm": "RandomForest",
+  "strategy": "oof_tuned",
+  "uses_labs": false,
+  "training_rows": 61049,
+  "validation_rows": 11982,
+  "decision_tuning": {
+    "source": "train_oof_cv",
+    "objective": "macro_f1",
+    "argmax_macro_f1": 0.7245068978552057,
+    "tuned_macro_f1": 0.7491140518206895,
+    "class_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_weights": [
+      0.5452538663326288,
+      0.9170040432046712,
+      1.189207115002721,
+      1.0,
+      1.0
+    ],
+    "multiplier_bounds": [
+      0.5,
+      2.0
+    ],
+    "probability_calibrated": false
+  },
+  "validation_metrics": {
+    "macro_f1": 0.7743028572549078,
+    "macro_recall": 0.7768720289970835,
+    "roc_auc_macro_ovr": 0.9618731525025286,
+    "accuracy": 0.8501084960774495,
+    "recall_esi_1": 0.9797979797979798,
+    "recall_esi_2": 0.9543693499784761,
+    "per_class": {
+      "1": {
+        "precision": 1.0,
+        "recall": 0.9797979797979798,
+        "f1-score": 0.9897959183673469,
+        "support": 99.0
+      },
+      "2": {
+        "precision": 0.9442078364565588,
+        "recall": 0.9543693499784761,
+        "f1-score": 0.9492614001284522,
+        "support": 2323.0
+      },
+      "3": {
+        "precision": 0.9629695567028663,
+        "recall": 0.9531277533039647,
+        "f1-score": 0.9580233793836345,
+        "support": 5675.0
+      },
+      "4": {
+        "precision": 0.7933450087565674,
+        "recall": 0.7075913776944704,
+        "f1-score": 0.7480184940554822,
+        "support": 3201.0
+      },
+      "5": {
+        "precision": 0.18591549295774648,
+        "recall": 0.2894736842105263,
+        "f1-score": 0.22641509433962265,
+        "support": 684.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        2,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        2217,
+        106,
+        0,
+        0
+      ],
+      [
+        0,
+        129,
+        5409,
+        115,
+        22
+      ],
+      [
+        0,
+        0,
+        91,
+        2265,
+        845
+      ],
+      [
+        0,
+        0,
+        11,
+        475,
+        198
+      ]
+    ],
+    "rows": 11982,
+    "severe_rows": 2422,
+    "severe_to_3_5": 106,
+    "severe_undertriage_rate": 0.04376548307184145
+  },
+  "all_validation_metrics": {
+    "macro_f1": 0.7485529970849547,
+    "macro_recall": 0.7401337325970219,
+    "roc_auc_macro_ovr": 0.9575298460211151,
+    "accuracy": 0.8259676927765925,
+    "recall_esi_1": 0.9225352112676056,
+    "recall_esi_2": 0.8903785488958991,
+    "per_class": {
+      "1": {
+        "precision": 1.0,
+        "recall": 0.9225352112676056,
+        "f1-score": 0.9597069597069597,
+        "support": 142.0
+      },
+      "2": {
+        "precision": 0.9447698744769875,
+        "recall": 0.8903785488958991,
+        "f1-score": 0.9167681688997158,
+        "support": 2536.0
+      },
+      "3": {
+        "precision": 0.9053868457195178,
+        "recall": 0.9521746108168834,
+        "f1-score": 0.9281914893617021,
+        "support": 6231.0
+      },
+      "4": {
+        "precision": 0.7906580293215139,
+        "recall": 0.6681071737251513,
+        "f1-score": 0.7242348532167395,
+        "support": 3471.0
+      },
+      "5": {
+        "precision": 0.17815577439570277,
+        "recall": 0.2674731182795699,
+        "f1-score": 0.2138635142396561,
+        "support": 744.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        131,
+        2,
+        9,
+        0,
+        0
+      ],
+      [
+        0,
+        2258,
+        271,
+        1,
+        6
+      ],
+      [
+        0,
+        130,
+        5933,
+        121,
+        47
+      ],
+      [
+        0,
+        0,
+        287,
+        2319,
+        865
+      ],
+      [
+        0,
+        0,
+        53,
+        492,
+        199
+      ]
+    ],
+    "rows": 13124,
+    "severe_rows": 2678,
+    "severe_to_3_5": 287,
+    "severe_undertriage_rate": 0.10716952949962659
+  },
+  "artifact": {
+    "file": "baseline_RandomForest_no_labs.joblib",
+    "sha256": "319d1152f98f5031f2e6e85916dc0b7af266f9c9b172f5fe2e99643a6c9f4010"
+  },
+  "fit_seconds": 24.095
+}

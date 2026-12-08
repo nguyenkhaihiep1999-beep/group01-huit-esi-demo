@@ -16,6 +16,9 @@ FedMML hoàn toàn tổng hợp, không có bệnh nhân thật. Các thuật to
 3. **Notebook 02 — Phần 9–15 (`study=ceca64f75da026d8`)**: Thử 6 chiến lược cân bằng lớp trên cùng 3 fold train (giữ siêu tham số baseline, tối ưu ngưỡng bằng Train OOF CV). Chỉ đánh giá Test mới nếu vượt điều kiện Promotion trên Validation; nếu không, giữ nguyên kết quả baseline.
 4. **Notebook 02 — Phần 16 (`study=2b141a247c81f58d`)**: Thử 4 bộ phân loại nhị phân chuyên biệt ranh giới ESI 4–5 (huấn luyện chỉ trên các dòng `{4, 5}` trong fold train, tối ưu ngưỡng OOF). Đo trực tiếp Binary ROC-AUC 4-vs-5 để kiểm chứng khả năng tách lớp của dữ liệu cấu trúc.
 5. **Notebook 02 — Phần 17 (`study=ce0302bc4a643c2f`)**: Kiểm định độ ổn định qua 10 lần chia nhóm `GroupShuffleSplit(80/20)` hoàn toàn độc lập trên toàn bộ 96 `patient_id` (lồng 3-fold OOF CV trong mỗi split train, `patient_overlap = 0`, 0 tập holdout trùng lặp).
+6. **Notebook 03 & Pipeline chốt v2.5.0 (`03_ordinal_cascade_and_training_curves.ipynb`, `run=e43cedaa8d6009c4`)**:
+   - Chia tập theo bệnh nhân–năm (`patient_year_holdout_2023`, `data/processed_v2/`): Train 2020–2022 (`45.354`, 58 ID), Val 2020–2022 (`5.640`, 15 ID), Test 2023 (`4.729`, 16 ID, `patient_overlap=0`, `temporal_overlap=0`, 7 ID lọc cửa sổ năm).
+   - Huấn luyện và đóng gói 8 mô hình 2020–2022 (`SequentialOrdinalCascade` T0/T1/Clinical, `CumulativeOrdinalClassifier` dùng PAVA + OOF `cost_power`, cùng 4 mô hình đa lớp Nominal), kiểm toán Nested 3×3 Group CV, Full Factorial T1 + Fair T0 + 5 Baseline đơn giản, Spearman/VIF, PCA/LDA, K-Means, Isotonic OOF Calibration, độ nhạy 100 ma trận chi phí ngẫu nhiên đơn điệu và kiểm định KS/đa biến/LOCO. Chi tiết tại [RESULTS.md](RESULTS.md) và [EXPERIMENT_TRACEABILITY.md](EXPERIMENT_TRACEABILITY.md).
 
 ## 2. Đặc trưng & Tiền xử lý theo thuật toán
 

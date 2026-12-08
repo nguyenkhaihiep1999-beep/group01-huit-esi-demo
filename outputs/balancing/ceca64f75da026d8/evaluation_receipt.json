@@ -1,0 +1,9 @@
+{
+  "study_id": "ceca64f75da026d8",
+  "selection_lock_sha256": "6f11e040ddd49ecd5d3004e27b138738574620e7178cec3bc32dd88f82e84cfa",
+  "report_sha256": "ed41306daa1dce0256bfd6d4549c4d0a1b6b60c47abf7214c22d58fba3ade5fc",
+  "predictions_sha256": null,
+  "test_sha256": "a0987fc992fe5d67da84f4d8cc482f06196996d1bcfb956cedbd701e2ef242eb",
+  "baseline_report_sha256": "088ae76c9e82c143278c7a2b22d9d58a4440779cd17783f6c36ec53a6e98a970",
+  "new_test_inference": false
+}

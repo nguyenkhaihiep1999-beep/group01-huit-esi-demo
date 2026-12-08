@@ -1,0 +1,74 @@
+{
+  "protocol": {
+    "version": 2,
+    "training": "clone frozen hyperparameters; remove all eleven labs and lab-derived flags/counts; refit preprocessing and classifier on train only; tune decision multipliers on train OOF CV",
+    "validation_scope": "age 18-100, six measured vitals present, systolic BP greater than diastolic BP",
+    "selection": "lowest ESI 1-2 undertriage rate, then highest macro F1, macro recall, lexical model ID",
+    "promotion": "undertriage no worse than full model with labs masked; macro F1 decrease at most 0.005; each ESI 1/2 recall decrease at most 0.01",
+    "margin_grid": [
+      0.0,
+      0.02,
+      0.04,
+      0.06,
+      0.08,
+      0.1,
+      0.12,
+      0.14,
+      0.16,
+      0.18,
+      0.2,
+      0.22,
+      0.24,
+      0.26,
+      0.28,
+      0.3,
+      0.32,
+      0.34,
+      0.36,
+      0.38,
+      0.4,
+      0.42,
+      0.44,
+      0.46,
+      0.48,
+      0.5
+    ],
+    "margin_constraints": {
+      "minimum_overall_coverage": 0.8,
+      "minimum_severe_coverage": 0.8
+    },
+    "margin_selection": "lowest undertriage rate in accepted severe rows; then highest accepted macro F1, coverage, lowest threshold",
+    "margin_meaning": "uncalibrated top-two score gap for research review; not a clinical safety cutoff",
+    "test_usage": "not opened; a new independent test cohort is unavailable",
+    "synthetic_data": true,
+    "historical_validation_exposure": true,
+    "candidate_templates": [
+      "baseline_LogisticRegression",
+      "baseline_RandomForest",
+      "baseline_XGBoost"
+    ],
+    "full_models": [
+      "baseline_LogisticRegression",
+      "baseline_RandomForest",
+      "baseline_XGBoost",
+      "baseline_SoftVoting"
+    ]
+  },
+  "script_sha256": "7469db73d93328489b163c63ba9b403168e499ec14a2cb16140f3f7be3a1f45c",
+  "train_sha256": "8003132a25995b5a00eac84bad9bc9a6fb6b12a9147cd6c1f15b28ec65cce533",
+  "validation_sha256": "538b9772c234b1079adf6e86d2c7eafed867465b71a529805ff94c4044065487",
+  "model_hashes": {
+    "baseline_LogisticRegression": "66c9907bfcc9a0a2359548436e230473b42a77cd6b2b5966bd45afbf02f59d7a",
+    "baseline_RandomForest": "564c68690e78ee8fc86ef3c00c3c8f94d6279b31d66acb32730adf4d8dfb9747",
+    "baseline_XGBoost": "a3823d92845da1a297ea2cfaad98fa5e1c0535a82399e3a74fdf985fdda95be9",
+    "baseline_SoftVoting": "817aa40374a142dabbdae4a7ae408b1fd838c21001a2888162a4f57894ed3420"
+  },
+  "runtime_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0",
+    "joblib": "1.5.3"
+  }
+}

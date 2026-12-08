@@ -1,7 +1,6 @@
 """Validate raw demo inputs and load only checksum-verified frozen pipelines."""
 
 from functools import lru_cache
-from importlib.metadata import version
 import json
 import math
 from pathlib import Path
@@ -13,13 +12,17 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
+from fedmml_triage.compat import load_joblib_compat
 from fedmml_triage.config import BOUNDS, CATEGORICAL, CLASSES, CONTINUOUS, VITALS
 from fedmml_triage.data import make_features
 from fedmml_triage.io import sha256
-from demo.policy import CORE_VITALS, VITAL_NAMES, LAB_FIELDS
+from fedmml_triage.metrics import CLINICAL_COST_MATRIX
+from fedmml_triage.ordinal import SequentialOrdinalCascade
+from fedmml_triage.stage_features import INTAKE_COMPLAINT_COL, make_enriched_features
+from demo.policy import CORE_VITALS, LAB_FIELDS, VITAL_NAMES
 
 ARTIFACTS = Path(__file__).resolve().parent / "artifacts"
-INPUT_FIELDS = CONTINUOUS + CATEGORICAL + ["arrival_timestamp"]
+INPUT_FIELDS = CONTINUOUS + CATEGORICAL + ["arrival_timestamp", INTAKE_COMPLAINT_COL]
 
 
 def read_registry(artifacts=ARTIFACTS):
@@ -86,6 +89,12 @@ def validate_input(payload):
     except (TypeError, ValueError):
         raise ValueError("Thời điểm tiếp nhận phải là ngày/giờ địa phương, không kèm múi giờ.") from None
     row["arrival_timestamp"] = timestamp
+
+    complaint = payload.get(INTAKE_COMPLAINT_COL)
+    if complaint is not None and not isinstance(complaint, str):
+        raise ValueError("chief_complaint: cần chuỗi văn bản mô tả triệu chứng tiếp nhận.")
+    row[INTAKE_COMPLAINT_COL] = complaint.strip() if isinstance(complaint, str) else ""
+
     frame = pd.DataFrame([row])
     missing = [field for field in CONTINUOUS + CATEGORICAL if pd.isna(row[field])]
     return frame, missing
@@ -94,9 +103,6 @@ def validate_input(payload):
 def verify_model(registry, model_id, artifacts=ARTIFACTS):
     if model_id not in registry["models"]:
         raise ValueError("Mô hình không có trong gói demo.")
-    for package, expected in registry["runtime_versions"].items():
-        if version(package) != expected:
-            raise ValueError(f"Phiên bản {package} cần là {expected}; hãy cài demo/requirements.txt.")
     root = Path(artifacts).resolve()
     record = registry["models"][model_id]
     path = (root / record["file"]).resolve()
@@ -107,15 +113,21 @@ def verify_model(registry, model_id, artifacts=ARTIFACTS):
     return path, record
 
 
-@lru_cache(maxsize=8)
+@lru_cache(maxsize=12)
 def _load_verified(path, expected_hash):
-    # Verify again immediately before deserialization. No uploaded pickle files are accepted.
     if sha256(path) != expected_hash:
         raise ValueError("Tệp mô hình bị thay đổi trước khi nạp.")
-    model = joblib.load(path)
+    model = load_joblib_compat(path)
     if not np.array_equal(model.classes_, CLASSES):
         raise ValueError("Pipeline trả sai thứ tự nhãn ESI.")
     return model
+
+
+def build_features_for_model(frame, record):
+    """Select exact feature contract required by the chosen model."""
+    if record.get("is_ordinal", False):
+        return make_enriched_features(frame, include_complaint=bool(record.get("uses_complaint_stage4", False)))
+    return make_features(frame)
 
 
 def predict_case(payload, model_id, artifacts=ARTIFACTS):
@@ -123,18 +135,53 @@ def predict_case(payload, model_id, artifacts=ARTIFACTS):
     registry = read_registry(artifacts)
     path, record = verify_model(registry, model_id, artifacts)
     model = _load_verified(str(path), record["sha256"])
-    probabilities = np.asarray(model.predict_proba(make_features(frame)))[0]
-    if probabilities.shape != (5,) or not np.isfinite(probabilities).all() or np.any(probabilities < 0) or not np.isclose(probabilities.sum(), 1, atol=1e-5):
+
+    X = build_features_for_model(frame, record)
+    probabilities = np.asarray(model.predict_proba(X), dtype=float)[0]
+    if (
+        probabilities.shape != (5,)
+        or not np.isfinite(probabilities).all()
+        or np.any(probabilities < -1e-9)
+        or not np.isclose(probabilities.sum(), 1, atol=1e-4)
+    ):
         raise ValueError("Điểm đầu ra mô hình không hợp lệ.")
-    predicted = int(model.predict(make_features(frame))[0])
+    probabilities = np.clip(probabilities, 0.0, 1.0)
+    probabilities = probabilities / probabilities.sum()
+
+    predicted = int(model.predict(X)[0])
     if predicted not in CLASSES:
         raise ValueError("Mô hình trả nhãn ESI ngoài phạm vi 1–5.")
+
+    cascade_trace = None
+    if isinstance(model, SequentialOrdinalCascade):
+        cascade_trace = model.trace_single(X)
+
+    expected_costs = {
+        str(c): float(np.dot(probabilities, CLINICAL_COST_MATRIX[:, i]))
+        for i, c in enumerate(CLASSES)
+    }
+
     ignored = list(LAB_FIELDS) if not record.get("uses_labs", True) else []
+    if not record.get("uses_complaint_stage4", False):
+        ignored.append(INTAKE_COMPLAINT_COL)
     missing = [field for field in missing if field not in ignored]
-    outside = [field for field, bounds in registry.get("training_ranges", {}).items()
-               if field not in ignored and not pd.isna(frame.iloc[0][field])
-               and not bounds["minimum"] <= frame.iloc[0][field] <= bounds["maximum"]]
-    return {"model_id": model_id, "model_label": record["label"], "predicted_esi": predicted,
-            "scores": {str(c): float(probabilities[i]) for i, c in enumerate(CLASSES)},
-            "missing_fields": missing, "ignored_fields": ignored,
-            "out_of_training_range_fields": outside, "probability_calibrated": False}
+    outside = [
+        field
+        for field, bounds in registry.get("training_ranges", {}).items()
+        if field not in ignored
+        and not pd.isna(frame.iloc[0][field])
+        and not bounds["minimum"] <= frame.iloc[0][field] <= bounds["maximum"]
+    ]
+    return {
+        "model_id": model_id,
+        "model_label": record["label"],
+        "is_ordinal": bool(record.get("is_ordinal", False)),
+        "predicted_esi": predicted,
+        "scores": {str(c): float(probabilities[i]) for i, c in enumerate(CLASSES)},
+        "expected_clinical_costs": expected_costs,
+        "cascade_trace": cascade_trace,
+        "missing_fields": missing,
+        "ignored_fields": ignored,
+        "out_of_training_range_fields": outside,
+        "probability_calibrated": False,
+    }

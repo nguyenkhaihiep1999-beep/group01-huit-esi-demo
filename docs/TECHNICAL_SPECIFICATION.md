@@ -2,12 +2,13 @@
 
 > **Đối tượng đọc:** Thành viên Nhóm 01, giảng viên hướng dẫn và người phản biện kỹ thuật.
 > **Mục tiêu tài liệu:** Đặc tả kiến trúc tổng thể, quy trình tiền xử lý, cơ chế tối ưu Out-of-Fold (OOF) không rò rỉ Validation, chứng minh mô hình học tốt cùng hai nghiên cứu kiểm chứng sâu (**Chuyên biệt ESI 4–5** & **Độ ổn định 10 lần chia nhóm độc lập**) và hướng dẫn chốt Baseline / tái lập kết quả.
-> **Mốc chuẩn chốt dự án (Final Synchronized Release):**
-> - **Main OOF Anti-Overfit Run:** `run_id = fd81afda6ebcb7ea` (đồng bộ 100% OOF CV trên toàn bộ pipeline, notebook và gói phát hành)
+> **Mốc chuẩn chốt dự án (Final Synchronized Release · v2.5.0):**
+> - **Ordinal Cascade, Frank–Hall PAVA & 2023 Holdout Suite (Chốt triển khai):** `run_id = e43cedaa8d6009c4` (`version = 2.5.0`, 8 mô hình huấn luyện 2020–2022, `model_registry.sha256 = bffcd15f7769486b7e5dc7fec99c896eacbec38534c5331ff00ae184f26d9971`, `110/110` tests PASS)
+> - **Main OOF Anti-Overfit Run (Lịch sử đa lớp):** `run_id = fd81afda6ebcb7ea`
 > - **OOF Balancing Study:** `study_id = ceca64f75da026d8`
 > - **Specialist ESI 4–5 Study:** `study_id = 2b141a247c81f58d`
 > - **10-Split Distinct Group Stability Study:** `study_id = ce0302bc4a643c2f`
-> - **Demo 2.2 Lab-Free & Review Policy Study:** `study_id = 6bd3b9114c4adb75`
+> - **Lab-Free & Review Policy Study:** `study_id = 6bd3b9114c4adb75`
 
 ---
 
@@ -17,7 +18,7 @@
 - **Dữ liệu nguồn:** [FedMML Emergency Department Triage Dataset](https://huggingface.co/datasets/olaflaitinen/fedmml-ed-triage) (`data/raw/fedmml_ed_triage_dataset.csv`, DOI `10.57967/hf/7825`, giấy phép CC BY 4.0).
   - Quy mô: **87.234 ca khám tổng hợp**, gắn với **96 `patient_id` mô phỏng** từ 6 cơ sở thuộc 3 quốc gia (Đan Mạch, Latvia, Thổ Nhĩ Kỳ).
   - **Cảnh báo phạm vi:** Dữ liệu hoàn toàn tổng hợp (không có bệnh nhân thật). Sinh hiệu và xét nghiệm được sinh theo mức ESI; nhiều `patient_id` có tuổi và giới tính thay đổi qua các lượt khám. Kết quả dùng cho nghiên cứu và đánh giá phương pháp học máy, **không dùng cho quyết định lâm sàng thực tế**.
-- **Phương pháp cốt lõi:** **100% Thuần Học máy cổ điển trên dữ liệu dạng bảng** (`scikit-learn 1.9.0` + `xgboost 3.2.0`), không dùng Deep Learning, không dùng LLM và không dùng luật cứng (hardcoded rules) để gán nhãn ESI.
+- **Phương pháp cốt lõi:** **100% Thuần Học máy cổ điển trên dữ liệu dạng bảng** (môi trường khóa đồng bộ Python `3.11.0`, `scikit-learn==1.6.1`, `xgboost==2.1.4`, `numpy==2.0.2`, `pandas==2.3.3` kèm lớp tương thích giải tuần tự `src/fedmml_triage/compat.py`), không dùng Deep Learning, không dùng LLM và không dùng luật cứng (hardcoded rules) để gán nhãn ESI. Xem thêm bảng kết quả v2.5.0 tại [RESULTS.md](RESULTS.md) và [EXPERIMENT_TRACEABILITY.md](EXPERIMENT_TRACEABILITY.md).
 - **Bốn mô hình chính được so sánh:**
   1. `LogisticRegression` (Mô hình tuyến tính đa lớp có điều chuẩn L2).
   2. `RandomForest` (Tập hợp cây quyết định theo cơ chế Bagging).

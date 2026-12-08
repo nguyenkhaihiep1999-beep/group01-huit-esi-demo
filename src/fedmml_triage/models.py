@@ -131,7 +131,7 @@ def make_preprocessor(algorithm="LogisticRegression"):
 def model_spaces():
     return {
         "LogisticRegression": (
-            LogisticRegression(solver="lbfgs", l1_ratio=0.0, max_iter=2000, random_state=SEED),
+            LogisticRegression(solver="lbfgs", max_iter=2000, random_state=SEED),
             {"classifier__C": [0.01, 0.1, 1.0, 10.0], "classifier__class_weight": [None, "balanced"]},
         ),
         "RandomForest": (

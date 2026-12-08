@@ -1,0 +1,200 @@
+{
+  "template_model": "baseline_LogisticRegression",
+  "algorithm": "LogisticRegression",
+  "strategy": "oof_tuned",
+  "uses_labs": false,
+  "training_rows": 61049,
+  "validation_rows": 11982,
+  "decision_tuning": {
+    "source": "train_oof_cv",
+    "objective": "macro_f1",
+    "argmax_macro_f1": 0.7154397962561082,
+    "tuned_macro_f1": 0.7178636114408059,
+    "class_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_weights": [
+      1.5422108254079407,
+      0.9170040432046712,
+      0.7711054127039705,
+      1.0,
+      1.0
+    ],
+    "multiplier_bounds": [
+      0.5,
+      2.0
+    ],
+    "probability_calibrated": false
+  },
+  "validation_metrics": {
+    "macro_f1": 0.7422306490840864,
+    "macro_recall": 0.7523773437684936,
+    "roc_auc_macro_ovr": 0.9611685886965493,
+    "accuracy": 0.9065264563511934,
+    "recall_esi_1": 0.8787878787878788,
+    "recall_esi_2": 0.9539388721480844,
+    "per_class": {
+      "1": {
+        "precision": 0.9666666666666667,
+        "recall": 0.8787878787878788,
+        "f1-score": 0.9206349206349206,
+        "support": 99.0
+      },
+      "2": {
+        "precision": 0.9572354211663067,
+        "recall": 0.9539388721480844,
+        "f1-score": 0.9555843035791289,
+        "support": 2323.0
+      },
+      "3": {
+        "precision": 0.9587936173943539,
+        "recall": 0.9635242290748899,
+        "f1-score": 0.9611531024784672,
+        "support": 5675.0
+      },
+      "4": {
+        "precision": 0.7978833247289623,
+        "recall": 0.9656357388316151,
+        "f1-score": 0.8737809187279152,
+        "support": 3201.0
+      },
+      "5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 684.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        87,
+        12,
+        0,
+        0,
+        0
+      ],
+      [
+        3,
+        2216,
+        104,
+        0,
+        0
+      ],
+      [
+        0,
+        87,
+        5468,
+        120,
+        0
+      ],
+      [
+        0,
+        0,
+        110,
+        3091,
+        0
+      ],
+      [
+        0,
+        0,
+        21,
+        663,
+        0
+      ]
+    ],
+    "rows": 11982,
+    "severe_rows": 2422,
+    "severe_to_3_5": 104,
+    "severe_undertriage_rate": 0.042939719240297276
+  },
+  "all_validation_metrics": {
+    "macro_f1": 0.718216316782292,
+    "macro_recall": 0.7161594732269236,
+    "roc_auc_macro_ovr": 0.9571992923394633,
+    "accuracy": 0.8795336787564767,
+    "recall_esi_1": 0.8169014084507042,
+    "recall_esi_2": 0.8899842271293376,
+    "per_class": {
+      "1": {
+        "precision": 0.9747899159663865,
+        "recall": 0.8169014084507042,
+        "f1-score": 0.8888888888888888,
+        "support": 142.0
+      },
+      "2": {
+        "precision": 0.9559508682761542,
+        "recall": 0.8899842271293376,
+        "f1-score": 0.9217888503165204,
+        "support": 2536.0
+      },
+      "3": {
+        "precision": 0.8999551368326604,
+        "recall": 0.9658160808858931,
+        "f1-score": 0.931723176962378,
+        "support": 6231.0
+      },
+      "4": {
+        "precision": 0.7965630528177913,
+        "recall": 0.9080956496686834,
+        "f1-score": 0.8486806677436726,
+        "support": 3471.0
+      },
+      "5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 744.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        116,
+        17,
+        9,
+        0,
+        0
+      ],
+      [
+        3,
+        2257,
+        276,
+        0,
+        0
+      ],
+      [
+        0,
+        87,
+        6018,
+        126,
+        0
+      ],
+      [
+        0,
+        0,
+        319,
+        3152,
+        0
+      ],
+      [
+        0,
+        0,
+        65,
+        679,
+        0
+      ]
+    ],
+    "rows": 13124,
+    "severe_rows": 2678,
+    "severe_to_3_5": 285,
+    "severe_undertriage_rate": 0.10642270351008215
+  },
+  "artifact": {
+    "file": "baseline_LogisticRegression_no_labs.joblib",
+    "sha256": "1ff5bfe6b62e9ec832f31ebc06249c53018850b57d021f1a899d97dfdab5541d"
+  },
+  "fit_seconds": 16.336
+}

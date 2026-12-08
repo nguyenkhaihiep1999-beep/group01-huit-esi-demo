@@ -1,8 +1,9 @@
-# Python 3.11; model runtime versions match the frozen experiment artifacts.
-numpy==2.4.6
-pandas==3.0.5
-scipy==1.17.1
-scikit-learn==1.9.0
-xgboost==3.2.0
+# Python 3.11; exact frozen ML runtime versions matching demo/artifacts/model_registry.json
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.13.1
+scikit-learn==1.6.1
+xgboost==2.1.4
 joblib==1.5.3
-streamlit==1.65.0
+matplotlib==3.10.1
+streamlit>=1.50.0,<2.0.0

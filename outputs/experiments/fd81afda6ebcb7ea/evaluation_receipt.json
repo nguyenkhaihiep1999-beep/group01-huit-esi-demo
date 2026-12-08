@@ -1,0 +1,19 @@
+{
+  "run_id": "fd81afda6ebcb7ea",
+  "model_lock_sha256": "6dcce15718c944f95b2c57b6f8a0b723c0b7334afa29ae4a84f5abb8808d1296",
+  "report_sha256": "088ae76c9e82c143278c7a2b22d9d58a4440779cd17783f6c36ec53a6e98a970",
+  "prediction_sha256": {
+    "LogisticRegression": "14ab3de6ecd6f50025069e6d7c12e82d8ad42ad5b8a782607970a066235f2b3c",
+    "RandomForest": "e9053b6f1d2b016e9f3e43ef9fc987f132d8971ef09b8bf8eb4846bc16411228",
+    "XGBoost": "0c0cb936a10d4cfa7ced921047b590ad2b0f3e042fb019e19fb76fc321828115",
+    "SoftVoting": "9adbe8b5a6982e4156a75d2088a83fed49f295c146db28820a8c74f4198ce8ba"
+  },
+  "model_sha256": {
+    "LogisticRegression": "66c9907bfcc9a0a2359548436e230473b42a77cd6b2b5966bd45afbf02f59d7a",
+    "RandomForest": "564c68690e78ee8fc86ef3c00c3c8f94d6279b31d66acb32730adf4d8dfb9747",
+    "XGBoost": "a3823d92845da1a297ea2cfaad98fa5e1c0535a82399e3a74fdf985fdda95be9",
+    "SoftVoting": "817aa40374a142dabbdae4a7ae408b1fd838c21001a2888162a4f57894ed3420"
+  },
+  "test_sha256": "a0987fc992fe5d67da84f4d8cc482f06196996d1bcfb956cedbd701e2ef242eb",
+  "timestamp_utc": "2026-11-19T07:13:12.962059+00:00"
+}

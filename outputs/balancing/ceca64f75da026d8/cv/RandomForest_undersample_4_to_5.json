@@ -1,0 +1,160 @@
+{
+  "algorithm": "RandomForest",
+  "strategy": "undersample_4_to_5",
+  "study_id": "ceca64f75da026d8",
+  "cv_mean": {
+    "macro_f1": 0.7202585682611305,
+    "macro_recall": 0.7243374249595581,
+    "roc_auc_macro_ovr": 0.9594250335570177,
+    "f1_esi_5": 0.24306597252970277,
+    "recall_esi_1": 0.9096430749026782,
+    "recall_esi_2": 0.9537276427589503,
+    "recall_esi_4": 0.3823831866896803,
+    "recall_esi_5": 0.37852054281261766
+  },
+  "cv_std": {
+    "macro_f1": 0.0038329584299594405,
+    "macro_recall": 0.0038268589501255024,
+    "roc_auc_macro_ovr": 7.218351241697606e-05,
+    "f1_esi_5": 0.007933928959680599,
+    "recall_esi_1": 0.017998570885554097,
+    "recall_esi_2": 0.005652879072252128,
+    "recall_esi_4": 0.03474056091973824,
+    "recall_esi_5": 0.03727577382091606
+  },
+  "fold_scores": {
+    "macro_f1": [
+      0.7238671923425632,
+      0.714951296091056,
+      0.7219572163497727
+    ],
+    "macro_recall": [
+      0.7236489841929433,
+      0.7293304958587867,
+      0.7200327948269444
+    ],
+    "roc_auc_macro_ovr": [
+      0.9594099397757156,
+      0.9595200151234089,
+      0.9593451457719286
+    ],
+    "f1_esi_5": [
+      0.23691776883266244,
+      0.25426845285001315,
+      0.23801169590643276
+    ],
+    "recall_esi_1": [
+      0.9082125603864735,
+      0.9323671497584541,
+      0.8883495145631068
+    ],
+    "recall_esi_2": [
+      0.9473415132924335,
+      0.952755905511811,
+      0.9610855094726063
+    ],
+    "recall_esi_4": [
+      0.4081367267323054,
+      0.33327209259599483,
+      0.40574074074074074
+    ],
+    "recall_esi_5": [
+      0.3567099567099567,
+      0.43098842386464825,
+      0.34786324786324785
+    ]
+  },
+  "fit_audits": [
+    {
+      "strategy": "undersample_4_to_5",
+      "fit_input_rows": 40651,
+      "fit_output_rows": 32101,
+      "class_counts_before": {
+        "1": 413,
+        "2": 7843,
+        "3": 19259,
+        "4": 10843,
+        "5": 2293
+      },
+      "class_counts_after": {
+        "1": 413,
+        "2": 7843,
+        "3": 19259,
+        "4": 2293,
+        "5": 2293
+      },
+      "unique_source_rows": 32101,
+      "indices_sha256": "24cc2acff7b410eacf4039bb1f371f9761298cbc8bf8a7fed89411ec08c93ba0",
+      "indices_within_fit_rows": true,
+      "sample_weight_mean": null,
+      "sample_weight_min": null,
+      "sample_weight_max": null,
+      "additional_weighting_with_sampling": false,
+      "fold": 1,
+      "validation_rows": 20398,
+      "patient_overlap": 0,
+      "sampled_row_overlap_with_validation": 0
+    },
+    {
+      "strategy": "undersample_4_to_5",
+      "fit_input_rows": 40819,
+      "fit_output_rows": 32361,
+      "class_counts_before": {
+        "1": 413,
+        "2": 7818,
+        "3": 19480,
+        "4": 10783,
+        "5": 2325
+      },
+      "class_counts_after": {
+        "1": 413,
+        "2": 7818,
+        "3": 19480,
+        "4": 2325,
+        "5": 2325
+      },
+      "unique_source_rows": 32361,
+      "indices_sha256": "4e7e06c3c85cea2a41f2cb91562c3d99058e7d161c1f6e0a80fbc8a7b25da859",
+      "indices_within_fit_rows": true,
+      "sample_weight_mean": null,
+      "sample_weight_min": null,
+      "sample_weight_max": null,
+      "additional_weighting_with_sampling": false,
+      "fold": 2,
+      "validation_rows": 20230,
+      "patient_overlap": 0,
+      "sampled_row_overlap_with_validation": 0
+    },
+    {
+      "strategy": "undersample_4_to_5",
+      "fit_input_rows": 40628,
+      "fit_output_rows": 32080,
+      "class_counts_before": {
+        "1": 414,
+        "2": 7849,
+        "3": 19261,
+        "4": 10826,
+        "5": 2278
+      },
+      "class_counts_after": {
+        "1": 414,
+        "2": 7849,
+        "3": 19261,
+        "4": 2278,
+        "5": 2278
+      },
+      "unique_source_rows": 32080,
+      "indices_sha256": "6fe31a9992025ba38adf944ea4cffbfc5f46ef8076d730ae793947a2239fc2ce",
+      "indices_within_fit_rows": true,
+      "sample_weight_mean": null,
+      "sample_weight_min": null,
+      "sample_weight_max": null,
+      "additional_weighting_with_sampling": false,
+      "fold": 3,
+      "validation_rows": 20421,
+      "patient_overlap": 0,
+      "sampled_row_overlap_with_validation": 0
+    }
+  ],
+  "seconds": 9.392
+}

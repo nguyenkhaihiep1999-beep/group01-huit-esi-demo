@@ -6,6 +6,8 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1] if Path(__file__).parent.name == "tools" else Path(__file__).parent
 sys.path.insert(0, str(ROOT))
+if (ROOT / "src").is_dir():
+    sys.path.insert(0, str(ROOT / "src"))
 
 from demo.batch import read_batch_csv, score_batch, template_csv
 from demo.inference import predict_case, read_registry, validate_input
@@ -68,13 +70,12 @@ def main():
     at.button(key="predict_manual").click().run()
     assert len(at.error) == 1
     assert not any(metric.label == "ESI dự đoán" for metric in at.metric)
-    at.selectbox(key="model_id").set_value("triage_without_labs").run()
+    at.selectbox(key="model_id").set_value("ordinal_cascade_t0").run()
     assert not at.exception
-    assert any("Chưa có test độc lập" in item.value for item in at.caption)
     at.radio(key="input_mode").set_value("Tải tệp CSV").run()
     assert not at.exception
     assert any("Chấm nhiều ca từ tệp CSV" in item.value for item in at.markdown)
-    print("PASS: all models, valid examples, batch CSV, input guards, stale-result clearing and validation-only lab-free UI.")
+    print("PASS: all 8 v2.5.0 models, valid examples, batch CSV, input guards, stale-result clearing and T0 lab-free UI.")
 
 
 if __name__ == "__main__":

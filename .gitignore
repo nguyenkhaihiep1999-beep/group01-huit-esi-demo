@@ -1,5 +1,15 @@
 .venv/
+.venv_backup/
+.jupyter/
+.recovery/
 __pycache__/
 *.py[cod]
+.pytest_cache/
+tests/.tmp/
+.ipynb_checkpoints/
+*.egg-info/
 .env
-.streamlit/secrets.toml
+/dist/
+/deploy/
+release_submission/
+web/ui/node_modules/

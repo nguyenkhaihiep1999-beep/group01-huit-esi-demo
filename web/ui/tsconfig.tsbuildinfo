@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/api/client.ts","./src/components/esibadge.tsx","./src/components/scorebars.tsx","./src/pages/auditpage.tsx","./src/pages/batchpage.tsx","./src/pages/experimentspage.tsx","./src/pages/triagepage.tsx","./src/types/api.ts","./src/utils/esi.ts"],"version":"5.9.3"}

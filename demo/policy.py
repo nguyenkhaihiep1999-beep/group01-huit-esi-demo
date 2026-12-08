@@ -28,8 +28,15 @@ def assess_prediction(result, model_record):
     if missing.intersection({"sex", "country", "site_id"}):
         reasons.append("Thông tin giới tính, quốc gia hoặc cơ sở chưa đầy đủ so với đầu vào đã huấn luyện.")
     if decision_shifted:
+        algo = model_record.get("algorithm", "")
+        if algo == "CumulativeOrdinalClassifier":
+            rule_name = "Quy tắc tối thiểu chi phí lâm sàng Bayes (Frank–Hall PAVA)"
+        elif algo == "SequentialOrdinalCascade":
+            rule_name = "Quy tắc tuần tự 4 tầng (ngưỡng OOF)"
+        else:
+            rule_name = "Quy tắc ngưỡng OOF"
         reasons.append(
-            f"Quy tắc ngưỡng OOF chọn ESI {int(predicted_esi)}, khác mức có điểm thô cao nhất "
+            f"{rule_name} chọn ESI {int(predicted_esi)}, khác mức có điểm thô cao nhất "
             f"(ESI {top_score_esi}: {ranked[0][1] * 100:.2f}%); cần xem xét thêm."
         )
     if threshold is None:

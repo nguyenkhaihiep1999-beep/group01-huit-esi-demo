@@ -1,35 +1,37 @@
-# GROUP01 HUIT — Demo phân loại ESI (Phiên bản 2.2 · Đồng bộ OOF CV)
+# GROUP01 HUIT — Demo Streamlit Phân loại Cấp cứu ESI 1–5 (Phiên bản 2.5.0)
 
-Gói demo dùng 5 pipeline đã huấn luyện, tối ưu ngưỡng hoàn toàn trên **Train Out-of-Fold (OOF) CV** và kiểm chứng SHA-256. Không cần huấn luyện lại để trình bày.
+Ứng dụng **Streamlit** minh họa hệ thống phân loại mức độ ưu tiên cấp cứu **ESI 1–5** với **8 pipeline đã huấn luyện trên tập bệnh nhân–năm 2020–2022 (`45.354` ca, 58 ID)**, kiểm chứng độc lập năm 2023 (`4.729` ca, 16 ID, `patient_overlap = 0`, `temporal_overlap = 0`) và khóa toàn vẹn SHA-256 (`run_id = e43cedaa8d6009c4`).
 
-**Dữ liệu hoàn toàn tổng hợp, không có bệnh nhân thật.** Đây là demo đồ án/nghiên cứu phân loại ESI 1–5, chưa được xác nhận để chăm sóc bệnh nhân, chẩn đoán bệnh hoặc quyết định nhập viện.
+> **Cảnh báo phạm vi:** Dữ liệu **FedMML** hoàn toàn tổng hợp (không có bệnh nhân thật). Đây là ứng dụng minh họa đồ án/nghiên cứu, chưa được xác nhận lâm sàng và không dùng cho quyết định khám chữa bệnh.
 
-## Chạy trên Windows
+## 1. Chạy nhanh trên Windows / Linux
 
-Yêu cầu Python 3.11 bản 64-bit. Tại thư mục dự án hoặc thư mục đã giải nén:
+Yêu cầu **Python 3.11 (64-bit)**:
 
-    python -m venv .venv
-    .venv\Scripts\python.exe -m pip install -r demo/requirements.txt
-    .venv\Scripts\python.exe -m streamlit run demo/app.py
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r demo/requirements.txt
+.venv\Scripts\python.exe -m streamlit run demo/app.py
+```
 
-Hoặc chạy `run_demo.ps1` rồi mở `http://127.0.0.1:8501`. Dừng bằng `Ctrl+C`.
+Hoặc trên Windows chạy `.\run_demo.ps1` (hoặc bấm đúp `RUN_DEMO.bat`) rồi mở `http://127.0.0.1:8501`.
 
-## Các mô hình trong Demo 2.2 (`run=fd81afda6ebcb7ea`)
+## 2. Danh sách 8 mô hình đóng gói (0 tệp dư thừa · 2020–2022)
 
-1. **XGBoost · OOF anti-overfit (Mặc định — chọn khách quan trên Validation):** Test Macro F1 **0,7711**, Macro Recall **0,7673**, ROC-AUC macro OvR **0,9602**, Accuracy **0,8579**, Recall ESI 1 **99,38%** (0 ca ESI 1–2 bị hạ xuống ESI 4–5).
-2. **Soft Voting · RF + XGBoost (`rf_weight = 0,25`):** Test Macro F1 **0,7742**, Accuracy **0,8666**, ổn định nhất qua 10 lần chia nhóm độc lập (**0,7722 ± 0,0021**).
-3. **Random Forest · OOF anti-overfit:** Test Macro F1 **0,7700**, Recall ESI 5 **22,00%**.
-4. **Logistic Regression · OOF anti-overfit:** Test Accuracy **0,9024**, ROC-AUC **0,9618**, Macro F1 **0,7466**.
-5. **XGBoost · không xét nghiệm (`study=6bd3b9114c4adb75`):** Loại bỏ hoàn toàn 11 biến xét nghiệm và 3 cờ/biến đếm phụ thuộc xét nghiệm, tối ưu ngưỡng trên Train OOF CV. Trên 11.982 ca validation hợp lệ đạt **Macro F1 = 0,7789** và giảm lỗi hạ bậc nặng ESI 1–2 $\rightarrow$ 3–5 từ **141 xuống 115 ca** so với để trống xét nghiệm trên mô hình đầy đủ. Chưa mở tập test độc lập cho phiên bản này.
+1. **`ordinal_cascade_t1` — Mặc định giao diện (`demo_default_interpretable`):** Chuỗi tuần tự 4 tầng thuần bảng số (ESI 1 → 2 → 3 → 4 vs 5). Dẫn đầu phân tầng 4 bậc sinh lý (`4-Tier Macro F1 = 0,9707`, `Accuracy = 95,83%`), `QWK = 0,9046`, `Cost = 0,2215`, `Recall ESI 1 = 100,0%`, `24` ca hạ bậc `1–2 → 3–5` (0 ca xuống `4–5`) và cung cấp nhật ký truy vết từng tầng.
+2. **`cumulative_ordinal_cost` — Chốt tối ưu chi phí (`cost_optimal_policy`, `selected_on_validation = true`):** Frank–Hall (2001) dùng phép chiếu đơn điệu chính xác **PAVA** + Bayes chi phí $C_{ij}$ (`QWK = 0,9056`, `Cost = 0,1992` thấp nhất nhánh thuần bảng số, `Recall ESI 1 = 100,0%`, `19` ca hạ bậc `1–2 → 3–5`, hạng 1 trên `97/100` ma trận chi phí ngẫu nhiên đơn điệu).
+3. **`ordinal_cascade_t0` — Kịch bản tiếp nhận không xét nghiệm (`t0_lab_free`):** Loại 100% 11 biến xét nghiệm (`QWK = 0,8880`, `4-Tier F1 = 0,9484`, `Recall ESI 1 = 100,0%`, `105` ca hạ bậc `1–2 → 3–5` nhấn mạnh vai trò cận lâm sàng).
+4. **`baseline_XGBoost`**, **`baseline_SoftVoting`**, **`baseline_RandomForest`**, **`baseline_LogisticRegression`:** 4 mô hình đa lớp độc lập (Nominal OOF CV) đối chứng trên cùng tập 2020–2022.
+5. **`ordinal_cascade_clinical` — Phân tích cận trên (`upper_bound_stage4_complaint`):** Tầng 1–3 thuần bảng số; riêng Tầng 4 bổ sung TF-IDF của `chief_complaint` (chỉ mang ý nghĩa cận trên tham khảo vì danh mục FedMML gồm 28 chuỗi ánh xạ 1-1 theo nhãn, LOCO ngoài từ vựng `54,25%`).
 
-## Cơ chế an toàn & Kiểm chứng của Demo 2.2
+## 3. Cơ chế an toàn & Kiểm chứng của Demo 2.5.0
 
-- **Nhập thủ công:** Yêu cầu tuổi 18–100, đủ 6 sinh hiệu đo được và huyết áp tâm thu > tâm trương; khóa nhập xét nghiệm tùy ý vì nguồn không xác nhận đơn vị.
-- **Tải tệp CSV (Chấm nhiều ca):** Hỗ trợ tối đa 500 dòng mỗi lần, tự động kiểm tra hợp lệ từng dòng theo cùng quy tắc nhập đơn ca, tự bỏ qua cột định danh/nhãn/văn bản tự do (`FORBIDDEN`), cung cấp tệp CSV mẫu 5 ca và xuất bảng kết quả `.csv`.
-- **Trạng thái *Chưa đủ cơ sở kết luận*:** Tự động bật khi thiếu xét nghiệm (với mô hình dùng xét nghiệm), chỉ số ngoài khoảng quan sát tập train, quy tắc ngưỡng OOF chọn nhãn khác mức có điểm thô cao nhất (`decision_rule_shifted`), hoặc chênh lệch 2 mức điểm thô dẫn đầu nhỏ hơn ngưỡng validation (`review_policy`).
-- **Xóa kết quả cũ tức thì:** Mọi chỉnh sửa đầu vào đều xóa kết quả và bản tải JSON cũ để tránh nhầm lẫn.
-- **Kiểm chứng toàn vẹn:** Chạy `python verify_bundle.py` trước khi mở demo. App tự kiểm tra phiên bản thư viện và SHA-256 trước khi nạp bất kỳ tệp `.joblib` nào.
+- **Nhập thủ công:** Bắt buộc tuổi 18–100, đủ 6 sinh hiệu và `SBP > DBP`; khóa nhập tay 11 xét nghiệm vì nguồn chưa công bố chuẩn đơn vị. Tự xóa kết quả cũ và xét nghiệm ca mẫu ngay khi người dùng chỉnh sửa sinh hiệu.
+- **Chấm lô CSV:** Hỗ trợ tối đa 500 dòng, kiểm tra hợp lệ từng dòng, tự tách cột `FORBIDDEN` (`chief_complaint` tự động bị loại bỏ với cả 7 mô hình thuần bảng số).
+- **Trạng thái *Chưa đủ cơ sở kết luận*:** Tự động phân biệt nguyên nhân chuyển nhãn theo từng họ mô hình (Bayes chi phí $C_{ij}$ cho Frank–Hall PAVA, ngưỡng tuần tự OOF cho Cascade, hệ số $\alpha$ cho Nominal), thiếu xét nghiệm, biên top-2 thấp hoặc giá trị ngoài miền quan sát tập train.
+- **Toàn vẹn SHA-256 & tương thích chéo sklearn:** Kiểm tra `demo/artifacts/model_registry.sha256` (`bffcd15f7769486b7e5dc7fec99c896eacbec38534c5331ff00ae184f26d9971`) trước khi nạp bất kỳ `.joblib` nào qua `src/fedmml_triage/compat.py`.
 
-## Nguồn và ghi công
+## 4. Triển khai trên Streamlit Community Cloud
 
-Dataset: [FedMML Emergency Department Triage Dataset](https://huggingface.co/datasets/olaflaitinen/fedmml-ed-triage), DOI `10.57967/hf/7825` (Gustav Olaf Yunus Laitinen-Fredriksson Lundström-Imanov & Sila Burde Dulger), phát hành theo [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Repo: `https://github.com/nguyenkhaihiep1999-beep/group01-huit-esi-demo`
+- Branch: `main` · Entrypoint: **`demo/app.py`** · Python: **3.11** · `packages.txt`: `libgomp1`.

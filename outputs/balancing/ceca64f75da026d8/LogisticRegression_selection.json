@@ -1,0 +1,1343 @@
+{
+  "algorithm": "LogisticRegression",
+  "study_id": "ceca64f75da026d8",
+  "selected_strategy": "oversample_5_to_4",
+  "best_cv": {
+    "algorithm": "LogisticRegression",
+    "strategy": "oversample_5_to_4",
+    "study_id": "ceca64f75da026d8",
+    "cv_mean": {
+      "macro_f1": 0.7427487713340658,
+      "macro_recall": 0.7554496155172875,
+      "roc_auc_macro_ovr": 0.9616274583239305,
+      "f1_esi_5": 0.2658790453859402,
+      "recall_esi_1": 0.8951034191642043,
+      "recall_esi_2": 0.9623178627260945,
+      "recall_esi_4": 0.46990684888447537,
+      "recall_esi_5": 0.4758130560445788
+    },
+    "cv_std": {
+      "macro_f1": 0.004954216900864449,
+      "macro_recall": 0.007270925765417073,
+      "roc_auc_macro_ovr": 0.00043133656041551287,
+      "f1_esi_5": 0.003069738074188864,
+      "recall_esi_1": 0.027994964651498415,
+      "recall_esi_2": 0.0028721280432896096,
+      "recall_esi_4": 0.009356856323571023,
+      "recall_esi_5": 0.010896684189483542
+    },
+    "fold_scores": {
+      "macro_f1": [
+        0.7495162834187847,
+        0.7409356784601177,
+        0.737794352123295
+      ],
+      "macro_recall": [
+        0.7640900293762958,
+        0.7559571387467817,
+        0.746301678428785
+      ],
+      "roc_auc_macro_ovr": [
+        0.9622294506093194,
+        0.9614117898366347,
+        0.9612411345258375
+      ],
+      "f1_esi_5": [
+        0.2701908957415565,
+        0.2641600385635093,
+        0.26328620185275475
+      ],
+      "recall_esi_1": [
+        0.927536231884058,
+        0.8985507246376812,
+        0.8592233009708737
+      ],
+      "recall_esi_2": [
+        0.9593558282208589,
+        0.9613919227838456,
+        0.9662058371735791
+      ],
+      "recall_esi_4": [
+        0.4796581831692365,
+        0.4572845857064119,
+        0.4727777777777778
+      ],
+      "recall_esi_5": [
+        0.4779220779220779,
+        0.4879786286731968,
+        0.46153846153846156
+      ]
+    },
+    "fit_audits": [
+      {
+        "strategy": "oversample_5_to_4",
+        "fit_input_rows": 40651,
+        "fit_output_rows": 49201,
+        "class_counts_before": {
+          "1": 413,
+          "2": 7843,
+          "3": 19259,
+          "4": 10843,
+          "5": 2293
+        },
+        "class_counts_after": {
+          "1": 413,
+          "2": 7843,
+          "3": 19259,
+          "4": 10843,
+          "5": 10843
+        },
+        "unique_source_rows": 40651,
+        "indices_sha256": "8e1cb46b29a8f4efbe70eb614b4f11ea9cb905afaa346b757d3e20e8c74d6bae",
+        "indices_within_fit_rows": true,
+        "sample_weight_mean": null,
+        "sample_weight_min": null,
+        "sample_weight_max": null,
+        "additional_weighting_with_sampling": false,
+        "fold": 1,
+        "validation_rows": 20398,
+        "patient_overlap": 0,
+        "sampled_row_overlap_with_validation": 0
+      },
+      {
+        "strategy": "oversample_5_to_4",
+        "fit_input_rows": 40819,
+        "fit_output_rows": 49277,
+        "class_counts_before": {
+          "1": 413,
+          "2": 7818,
+          "3": 19480,
+          "4": 10783,
+          "5": 2325
+        },
+        "class_counts_after": {
+          "1": 413,
+          "2": 7818,
+          "3": 19480,
+          "4": 10783,
+          "5": 10783
+        },
+        "unique_source_rows": 40819,
+        "indices_sha256": "1f59f1f760215982bde03aad51878fa4acc889cfa6067e692038872ce81e1ea0",
+        "indices_within_fit_rows": true,
+        "sample_weight_mean": null,
+        "sample_weight_min": null,
+        "sample_weight_max": null,
+        "additional_weighting_with_sampling": false,
+        "fold": 2,
+        "validation_rows": 20230,
+        "patient_overlap": 0,
+        "sampled_row_overlap_with_validation": 0
+      },
+      {
+        "strategy": "oversample_5_to_4",
+        "fit_input_rows": 40628,
+        "fit_output_rows": 49176,
+        "class_counts_before": {
+          "1": 414,
+          "2": 7849,
+          "3": 19261,
+          "4": 10826,
+          "5": 2278
+        },
+        "class_counts_after": {
+          "1": 414,
+          "2": 7849,
+          "3": 19261,
+          "4": 10826,
+          "5": 10826
+        },
+        "unique_source_rows": 40628,
+        "indices_sha256": "eda5ea52008000943197e3c8c37f1b8af102ec5767fe678b7b18aa9a55b37b35",
+        "indices_within_fit_rows": true,
+        "sample_weight_mean": null,
+        "sample_weight_min": null,
+        "sample_weight_max": null,
+        "additional_weighting_with_sampling": false,
+        "fold": 3,
+        "validation_rows": 20421,
+        "patient_overlap": 0,
+        "sampled_row_overlap_with_validation": 0
+      }
+    ],
+    "seconds": 18.845
+  },
+  "candidates": [
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "baseline",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.7410325467024989,
+        "macro_recall": 0.7476127283058421,
+        "roc_auc_macro_ovr": 0.9620192445403487,
+        "f1_esi_5": 0.0,
+        "recall_esi_1": 0.9015680940543752,
+        "recall_esi_2": 0.9628276178436993,
+        "recall_esi_4": 0.8981483331163186,
+        "recall_esi_5": 0.0
+      },
+      "cv_std": {
+        "macro_f1": 0.0032792748463463203,
+        "macro_recall": 0.005459919431720514,
+        "roc_auc_macro_ovr": 0.00043700372422419433,
+        "f1_esi_5": 0.0,
+        "recall_esi_1": 0.024010473016515328,
+        "recall_esi_2": 0.0027341264422118634,
+        "recall_esi_4": 0.005748587927237634,
+        "recall_esi_5": 0.0
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.7453923884868694,
+          0.7402216765720686,
+          0.7374835750485585
+        ],
+        "macro_recall": [
+          0.7549822973976082,
+          0.7459237315374004,
+          0.7419321559825179
+        ],
+        "roc_auc_macro_ovr": [
+          0.9626302160873665,
+          0.9617943423199365,
+          0.961633175213743
+        ],
+        "f1_esi_5": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "recall_esi_1": [
+          0.9323671497584541,
+          0.8985507246376812,
+          0.8737864077669902
+        ],
+        "recall_esi_2": [
+          0.9598670756646217,
+          0.9621539243078486,
+          0.9664618535586278
+        ],
+        "recall_esi_4": [
+          0.9061861415567527,
+          0.8930736726070182,
+          0.8951851851851852
+        ],
+        "recall_esi_5": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "baseline",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 40651,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "unique_source_rows": 40651,
+          "indices_sha256": "229651548cfdfcd081ddff0bae0adbfbac9300d370b8c2ad9f223c6a8a9cdb89",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "baseline",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 40819,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "unique_source_rows": 40819,
+          "indices_sha256": "7c1f3de745ac51918e3012fc48597d722ad485c6efb517ac92c159899ba1bd94",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "baseline",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 40628,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "unique_source_rows": 40628,
+          "indices_sha256": "843bd9ba38d06c29dfe6fbeb4c2756d10293ec8dcaf0f93323e2eb5eb73f2293",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 17.232
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "balanced_global",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.7010071423630371,
+        "macro_recall": 0.7628089662035077,
+        "roc_auc_macro_ovr": 0.961386836997384,
+        "f1_esi_5": 0.25470000426367917,
+        "recall_esi_1": 0.9451167080968684,
+        "recall_esi_2": 0.9588312590865451,
+        "recall_esi_4": 0.5002522294768991,
+        "recall_esi_5": 0.49181478789671135
+      },
+      "cv_std": {
+        "macro_f1": 0.005338577273587731,
+        "macro_recall": 0.006032301289370612,
+        "roc_auc_macro_ovr": 0.0005888439823785387,
+        "f1_esi_5": 0.0032617499136055766,
+        "recall_esi_1": 0.029200288768527462,
+        "recall_esi_2": 0.004623669203757199,
+        "recall_esi_4": 0.014499703678616676,
+        "recall_esi_5": 0.013681033389231788
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.6953692320565581,
+          0.6994774096117271,
+          0.708174785420826
+        ],
+        "macro_recall": [
+          0.7712322566242354,
+          0.7597674159186394,
+          0.7574272260676482
+        ],
+        "roc_auc_macro_ovr": [
+          0.9622123722602204,
+          0.961068803207519,
+          0.9608793355244127
+        ],
+        "f1_esi_5": [
+          0.25803468208092484,
+          0.250272509265315,
+          0.2557928214447978
+        ],
+        "recall_esi_1": [
+          0.9855072463768116,
+          0.9323671497584541,
+          0.9174757281553398
+        ],
+        "recall_esi_2": [
+          0.9537321063394683,
+          0.9578359156718314,
+          0.9649257552483359
+        ],
+        "recall_esi_4": [
+          0.5134683262121493,
+          0.4800661399963256,
+          0.5072222222222222
+        ],
+        "recall_esi_5": [
+          0.4831168831168831,
+          0.5111308993766697,
+          0.4811965811965812
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "balanced_global",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 40651,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "unique_source_rows": 40651,
+          "indices_sha256": "229651548cfdfcd081ddff0bae0adbfbac9300d370b8c2ad9f223c6a8a9cdb89",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 1.0,
+          "sample_weight_min": 0.42215068279765305,
+          "sample_weight_max": 19.685714285714287,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_global",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 40819,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "unique_source_rows": 40819,
+          "indices_sha256": "7c1f3de745ac51918e3012fc48597d722ad485c6efb517ac92c159899ba1bd94",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 1.0,
+          "sample_weight_min": 0.4190862422997947,
+          "sample_weight_max": 19.767070217917677,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_global",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 40628,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "unique_source_rows": 40628,
+          "indices_sha256": "843bd9ba38d06c29dfe6fbeb4c2756d10293ec8dcaf0f93323e2eb5eb73f2293",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 1.0,
+          "sample_weight_min": 0.4218680234671097,
+          "sample_weight_max": 19.627053140096617,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 28.17
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "balanced_45_soft",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.694045913466033,
+        "macro_recall": 0.7539958617061474,
+        "roc_auc_macro_ovr": 0.9616453133500418,
+        "f1_esi_5": 0.0016806722689075631,
+        "recall_esi_1": 0.9467270140550005,
+        "recall_esi_2": 0.9595156101809591,
+        "recall_esi_4": 0.9179341662760426,
+        "recall_esi_5": 0.0008547008547008547
+      },
+      "cv_std": {
+        "macro_f1": 0.006581723420423511,
+        "macro_recall": 0.006426885253629407,
+        "roc_auc_macro_ovr": 0.000539372997723121,
+        "f1_esi_5": 0.0023768295165934373,
+        "recall_esi_1": 0.028579392142086935,
+        "recall_esi_2": 0.004569548971522256,
+        "recall_esi_4": 0.008008721501686345,
+        "recall_esi_5": 0.001208729540489825
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.6873247099750384,
+          0.6918299847042249,
+          0.7029830457188357
+        ],
+        "macro_recall": [
+          0.7629524405294602,
+          0.7508562481071193,
+          0.7481788964818625
+        ],
+        "roc_auc_macro_ovr": [
+          0.9624054407394521,
+          0.961320382312721,
+          0.9612101169979519
+        ],
+        "f1_esi_5": [
+          0.0,
+          0.0,
+          0.005042016806722689
+        ],
+        "recall_esi_1": [
+          0.9855072463768116,
+          0.9371980676328503,
+          0.9174757281553398
+        ],
+        "recall_esi_2": [
+          0.9557770961145194,
+          0.9568199136398273,
+          0.9659498207885304
+        ],
+        "recall_esi_4": [
+          0.9292216236299461,
+          0.9130993937167003,
+          0.9114814814814814
+        ],
+        "recall_esi_5": [
+          0.0,
+          0.0,
+          0.002564102564102564
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "balanced_45_soft",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 40651,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "unique_source_rows": 40651,
+          "indices_sha256": "229651548cfdfcd081ddff0bae0adbfbac9300d370b8c2ad9f223c6a8a9cdb89",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 0.9999999999999998,
+          "sample_weight_min": 0.4852306698823598,
+          "sample_weight_max": 22.62725779967159,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_45_soft",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 40819,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "unique_source_rows": 40819,
+          "indices_sha256": "7c1f3de745ac51918e3012fc48597d722ad485c6efb517ac92c159899ba1bd94",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 1.0000000000000002,
+          "sample_weight_min": 0.48170832448252265,
+          "sample_weight_max": 22.720770365422617,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_45_soft",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 40628,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "unique_source_rows": 40628,
+          "indices_sha256": "843bd9ba38d06c29dfe6fbeb4c2756d10293ec8dcaf0f93323e2eb5eb73f2293",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 0.9999999999999998,
+          "sample_weight_min": 0.484905774100126,
+          "sample_weight_max": 22.559831195513347,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 23.322
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "balanced_5_boost",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.5971246725696514,
+        "macro_recall": 0.7548718347584872,
+        "roc_auc_macro_ovr": 0.9607541659314949,
+        "f1_esi_5": 0.26126033954575906,
+        "recall_esi_1": 0.9467270140550005,
+        "recall_esi_2": 0.9556823107300255,
+        "recall_esi_4": 0.0011099402555969295,
+        "recall_esi_5": 0.9825597903959435
+      },
+      "cv_std": {
+        "macro_f1": 0.004170015731347483,
+        "macro_recall": 0.006327747140377252,
+        "roc_auc_macro_ovr": 0.0005503930805541695,
+        "f1_esi_5": 0.003928002483795015,
+        "recall_esi_1": 0.028579392142086935,
+        "recall_esi_2": 0.002863061308923732,
+        "recall_esi_4": 0.0005246213787164771,
+        "recall_esi_5": 0.0045955700357014646
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.6027930511338643,
+          0.5928813487520561,
+          0.5956996178230339
+        ],
+        "macro_recall": [
+          0.7636745671697441,
+          0.7518649227043759,
+          0.7490760144013415
+        ],
+        "roc_auc_macro_ovr": [
+          0.9615130272514133,
+          0.9605247217293629,
+          0.9602247488137083
+        ],
+        "f1_esi_5": [
+          0.26398520573277856,
+          0.25570563577084304,
+          0.2640901771336554
+        ],
+        "recall_esi_1": [
+          0.9855072463768116,
+          0.9371980676328503,
+          0.9174757281553398
+        ],
+        "recall_esi_2": [
+          0.9527096114519428,
+          0.9547879095758192,
+          0.9595494111623144
+        ],
+        "recall_esi_4": [
+          0.000743080066877206,
+          0.0007348888480617307,
+          0.001851851851851852
+        ],
+        "recall_esi_5": [
+          0.9887445887445887,
+          0.9777382012466608,
+          0.9811965811965812
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "balanced_5_boost",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 40651,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "unique_source_rows": 40651,
+          "indices_sha256": "229651548cfdfcd081ddff0bae0adbfbac9300d370b8c2ad9f223c6a8a9cdb89",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 0.9999999999999998,
+          "sample_weight_min": 0.35179223566471085,
+          "sample_weight_max": 16.4047619047619,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_5_boost",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 40819,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "unique_source_rows": 40819,
+          "indices_sha256": "7c1f3de745ac51918e3012fc48597d722ad485c6efb517ac92c159899ba1bd94",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 0.9999999999999997,
+          "sample_weight_min": 0.34923853524982884,
+          "sample_weight_max": 16.472558514931396,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "balanced_5_boost",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 40628,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "unique_source_rows": 40628,
+          "indices_sha256": "843bd9ba38d06c29dfe6fbeb4c2756d10293ec8dcaf0f93323e2eb5eb73f2293",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": 1.0000000000000002,
+          "sample_weight_min": 0.35155668622259145,
+          "sample_weight_max": 16.355877616747183,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 22.163
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "oversample_5_to_4",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.7427487713340658,
+        "macro_recall": 0.7554496155172875,
+        "roc_auc_macro_ovr": 0.9616274583239305,
+        "f1_esi_5": 0.2658790453859402,
+        "recall_esi_1": 0.8951034191642043,
+        "recall_esi_2": 0.9623178627260945,
+        "recall_esi_4": 0.46990684888447537,
+        "recall_esi_5": 0.4758130560445788
+      },
+      "cv_std": {
+        "macro_f1": 0.004954216900864449,
+        "macro_recall": 0.007270925765417073,
+        "roc_auc_macro_ovr": 0.00043133656041551287,
+        "f1_esi_5": 0.003069738074188864,
+        "recall_esi_1": 0.027994964651498415,
+        "recall_esi_2": 0.0028721280432896096,
+        "recall_esi_4": 0.009356856323571023,
+        "recall_esi_5": 0.010896684189483542
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.7495162834187847,
+          0.7409356784601177,
+          0.737794352123295
+        ],
+        "macro_recall": [
+          0.7640900293762958,
+          0.7559571387467817,
+          0.746301678428785
+        ],
+        "roc_auc_macro_ovr": [
+          0.9622294506093194,
+          0.9614117898366347,
+          0.9612411345258375
+        ],
+        "f1_esi_5": [
+          0.2701908957415565,
+          0.2641600385635093,
+          0.26328620185275475
+        ],
+        "recall_esi_1": [
+          0.927536231884058,
+          0.8985507246376812,
+          0.8592233009708737
+        ],
+        "recall_esi_2": [
+          0.9593558282208589,
+          0.9613919227838456,
+          0.9662058371735791
+        ],
+        "recall_esi_4": [
+          0.4796581831692365,
+          0.4572845857064119,
+          0.4727777777777778
+        ],
+        "recall_esi_5": [
+          0.4779220779220779,
+          0.4879786286731968,
+          0.46153846153846156
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "oversample_5_to_4",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 49201,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 10843
+          },
+          "unique_source_rows": 40651,
+          "indices_sha256": "8e1cb46b29a8f4efbe70eb614b4f11ea9cb905afaa346b757d3e20e8c74d6bae",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "oversample_5_to_4",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 49277,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 10783
+          },
+          "unique_source_rows": 40819,
+          "indices_sha256": "1f59f1f760215982bde03aad51878fa4acc889cfa6067e692038872ce81e1ea0",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "oversample_5_to_4",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 49176,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 10826
+          },
+          "unique_source_rows": 40628,
+          "indices_sha256": "eda5ea52008000943197e3c8c37f1b8af102ec5767fe678b7b18aa9a55b37b35",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 18.845
+    },
+    {
+      "algorithm": "LogisticRegression",
+      "strategy": "undersample_4_to_5",
+      "study_id": "ceca64f75da026d8",
+      "cv_mean": {
+        "macro_f1": 0.7360239152970379,
+        "macro_recall": 0.7469512558993777,
+        "roc_auc_macro_ovr": 0.961835787311617,
+        "f1_esi_5": 0.2656529060051103,
+        "recall_esi_1": 0.8983240310804684,
+        "recall_esi_2": 0.9624028088579436,
+        "recall_esi_4": 0.4325902617189175,
+        "recall_esi_5": 0.4518855373708446
+      },
+      "cv_std": {
+        "macro_f1": 0.007300399476589653,
+        "macro_recall": 0.0062404602388794654,
+        "roc_auc_macro_ovr": 0.00041573008380166944,
+        "f1_esi_5": 0.0032306551037826034,
+        "recall_esi_1": 0.0318334687760548,
+        "recall_esi_2": 0.002384075050364448,
+        "recall_esi_4": 0.02932110867977197,
+        "recall_esi_5": 0.02508130905202462
+      },
+      "fold_scores": {
+        "macro_f1": [
+          0.746087548744735,
+          0.728995549012202,
+          0.7329886481341765
+        ],
+        "macro_recall": [
+          0.7551609887061996,
+          0.745650891487408,
+          0.7400418875045256
+        ],
+        "roc_auc_macro_ovr": [
+          0.9622770043181962,
+          0.9619516946603992,
+          0.9612786629562556
+        ],
+        "f1_esi_5": [
+          0.26177730192719484,
+          0.2654953635919961,
+          0.26968605249613997
+        ],
+        "recall_esi_1": [
+          0.9371980676328503,
+          0.8985507246376812,
+          0.8592233009708737
+        ],
+        "recall_esi_2": [
+          0.9601226993865031,
+          0.9613919227838456,
+          0.9656938044034818
+        ],
+        "recall_esi_4": [
+          0.46516812186513096,
+          0.39408414477310305,
+          0.43851851851851853
+        ],
+        "recall_esi_5": [
+          0.42337662337662335,
+          0.4844167408726625,
+          0.4478632478632479
+        ]
+      },
+      "fit_audits": [
+        {
+          "strategy": "undersample_4_to_5",
+          "fit_input_rows": 40651,
+          "fit_output_rows": 32101,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 10843,
+            "5": 2293
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7843,
+            "3": 19259,
+            "4": 2293,
+            "5": 2293
+          },
+          "unique_source_rows": 32101,
+          "indices_sha256": "24cc2acff7b410eacf4039bb1f371f9761298cbc8bf8a7fed89411ec08c93ba0",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 1,
+          "validation_rows": 20398,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "undersample_4_to_5",
+          "fit_input_rows": 40819,
+          "fit_output_rows": 32361,
+          "class_counts_before": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 10783,
+            "5": 2325
+          },
+          "class_counts_after": {
+            "1": 413,
+            "2": 7818,
+            "3": 19480,
+            "4": 2325,
+            "5": 2325
+          },
+          "unique_source_rows": 32361,
+          "indices_sha256": "4e7e06c3c85cea2a41f2cb91562c3d99058e7d161c1f6e0a80fbc8a7b25da859",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 2,
+          "validation_rows": 20230,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        },
+        {
+          "strategy": "undersample_4_to_5",
+          "fit_input_rows": 40628,
+          "fit_output_rows": 32080,
+          "class_counts_before": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 10826,
+            "5": 2278
+          },
+          "class_counts_after": {
+            "1": 414,
+            "2": 7849,
+            "3": 19261,
+            "4": 2278,
+            "5": 2278
+          },
+          "unique_source_rows": 32080,
+          "indices_sha256": "6fe31a9992025ba38adf944ea4cffbfc5f46ef8076d730ae793947a2239fc2ce",
+          "indices_within_fit_rows": true,
+          "sample_weight_mean": null,
+          "sample_weight_min": null,
+          "sample_weight_max": null,
+          "additional_weighting_with_sampling": false,
+          "fold": 3,
+          "validation_rows": 20421,
+          "patient_overlap": 0,
+          "sampled_row_overlap_with_validation": 0
+        }
+      ],
+      "seconds": 14.312
+    }
+  ],
+  "validation_metrics": {
+    "macro_f1": 0.7600791798392843,
+    "macro_recall": 0.7501810454478794,
+    "roc_auc_macro_ovr": 0.9605978993835222,
+    "accuracy": 0.8716854617494666,
+    "recall_esi_1": 0.9014084507042254,
+    "recall_esi_2": 0.9660883280757098,
+    "per_class": {
+      "1": {
+        "precision": 0.9770992366412213,
+        "recall": 0.9014084507042254,
+        "f1-score": 0.9377289377289377,
+        "support": 142.0
+      },
+      "2": {
+        "precision": 0.9859154929577465,
+        "recall": 0.9660883280757098,
+        "f1-score": 0.9759012148974308,
+        "support": 2536.0
+      },
+      "3": {
+        "precision": 0.9272976680384087,
+        "recall": 0.9764082811747713,
+        "f1-score": 0.9512195121951219,
+        "support": 6231.0
+      },
+      "4": {
+        "precision": 0.7969633819589164,
+        "recall": 0.7712474791126477,
+        "f1-score": 0.7838945827232796,
+        "support": 3471.0
+      },
+      "5": {
+        "precision": 0.1717687074829932,
+        "recall": 0.135752688172043,
+        "f1-score": 0.15165165165165165,
+        "support": 744.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        128,
+        10,
+        4,
+        0,
+        0
+      ],
+      [
+        3,
+        2450,
+        82,
+        1,
+        0
+      ],
+      [
+        0,
+        24,
+        6084,
+        105,
+        18
+      ],
+      [
+        0,
+        1,
+        324,
+        2677,
+        469
+      ],
+      [
+        0,
+        0,
+        67,
+        576,
+        101
+      ]
+    ],
+    "rows": 13124
+  },
+  "baseline_validation_metrics": {
+    "macro_f1": 0.7406757586474935,
+    "macro_recall": 0.745919842494784,
+    "roc_auc_macro_ovr": 0.9609874570394101,
+    "accuracy": 0.8992685156964341,
+    "recall_esi_1": 0.8802816901408451,
+    "recall_esi_2": 0.9676656151419558,
+    "per_class": {
+      "1": {
+        "precision": 0.984251968503937,
+        "recall": 0.8802816901408451,
+        "f1-score": 0.929368029739777,
+        "support": 142.0
+      },
+      "2": {
+        "precision": 0.9827793352022427,
+        "recall": 0.9676656151419558,
+        "f1-score": 0.9751639181402741,
+        "support": 2536.0
+      },
+      "3": {
+        "precision": 0.9276446344069608,
+        "recall": 0.9752848659926175,
+        "f1-score": 0.950868408699734,
+        "support": 6231.0
+      },
+      "4": {
+        "precision": 0.7966573816155988,
+        "recall": 0.9063670411985019,
+        "f1-score": 0.8479784366576819,
+        "support": 3471.0
+      },
+      "5": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1-score": 0.0,
+        "support": 744.0
+      }
+    },
+    "confusion_matrix": [
+      [
+        125,
+        13,
+        4,
+        0,
+        0
+      ],
+      [
+        2,
+        2454,
+        80,
+        0,
+        0
+      ],
+      [
+        0,
+        29,
+        6077,
+        125,
+        0
+      ],
+      [
+        0,
+        1,
+        324,
+        3146,
+        0
+      ],
+      [
+        0,
+        0,
+        66,
+        678,
+        0
+      ]
+    ],
+    "rows": 13124
+  },
+  "frozen_baseline_hyperparameters": {
+    "classifier__class_weight": null,
+    "classifier__C": 10.0
+  },
+  "artifact": {
+    "origin": "balancing",
+    "file": "models/LogisticRegression.joblib",
+    "sha256": "bace59f0489f7b2589b14dad3aa684ec38acc989f7f70f352474d8268f38b56b"
+  },
+  "fit_audit": {
+    "strategy": "oversample_5_to_4",
+    "fit_input_rows": 61049,
+    "fit_output_rows": 73827,
+    "class_counts_before": {
+      "1": 620,
+      "2": 11755,
+      "3": 29000,
+      "4": 16226,
+      "5": 3448
+    },
+    "class_counts_after": {
+      "1": 620,
+      "2": 11755,
+      "3": 29000,
+      "4": 16226,
+      "5": 16226
+    },
+    "unique_source_rows": 61049,
+    "indices_sha256": "67d8691ceb9b0f285694ccb3c649b92a0f5d32a05d6d3388d9656b73086c98bb",
+    "indices_within_fit_rows": true,
+    "sample_weight_mean": null,
+    "sample_weight_min": null,
+    "sample_weight_max": null,
+    "additional_weighting_with_sampling": false
+  },
+  "decision_tuning": {
+    "source": "train_oof_cv",
+    "objective": "macro_f1",
+    "argmax_macro_f1": 0.7430290423308701,
+    "tuned_macro_f1": 0.764702001391895,
+    "class_order": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "class_weights": [
+      1.8340080864093424,
+      1.0,
+      1.0,
+      1.189207115002721,
+      1.0
+    ],
+    "multiplier_bounds": [
+      0.5,
+      2.0
+    ],
+    "probability_calibrated": false
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "protocol": {
+    "purpose": "compare balancing with the current feature contract and frozen baseline hyperparameters",
+    "strategies": [
+      "baseline",
+      "balanced_global",
+      "balanced_45_soft",
+      "balanced_5_boost",
+      "oversample_5_to_4",
+      "undersample_4_to_5"
+    ],
+    "cv_folds": 3,
+    "seed": 42,
+    "parallel_backend": "loky, n_jobs=2, matching the frozen baseline search",
+    "weighting": "inverse class frequency calculated on fit rows; normalize sample weights to mean 1",
+    "balanced_45_soft_multipliers": {
+      "4": 0.85,
+      "5": 0.5
+    },
+    "balanced_5_boost_multiplier": {
+      "5": 2.0
+    },
+    "sampling": "ESI 5 oversampled to ESI 4 count, or ESI 4 undersampled to ESI 5 count; other classes unchanged",
+    "sampling_weights": "no additional class/sample weighting for either sampling strategy",
+    "preprocessing": "fit on original rows within each training fold, before resampling",
+    "decision_tuning": "train-OOF-CV bounded coordinate search; validation untouched during tuning",
+    "strategy_selection": "mean CV Macro F1, then mean Macro Recall, then strategy order",
+    "promotion": "validation Macro F1 strictly exceeds baseline winner; ESI 5 F1 does not decrease; ESI 1/2 recall drop at most 0.01",
+    "max_validation_recall_drop_esi_1_2": 0.01,
+    "test_usage": "only evaluate the promoted frozen winner once; otherwise keep previous test results",
+    "historical_test_exposure": true
+  },
+  "baseline_run_id": "fd81afda6ebcb7ea",
+  "baseline_lock_sha256": "6dcce15718c944f95b2c57b6f8a0b723c0b7334afa29ae4a84f5abb8808d1296",
+  "split_hashes": {
+    "train": "8003132a25995b5a00eac84bad9bc9a6fb6b12a9147cd6c1f15b28ec65cce533",
+    "validation": "538b9772c234b1079adf6e86d2c7eafed867465b71a529805ff94c4044065487",
+    "test": "a0987fc992fe5d67da84f4d8cc482f06196996d1bcfb956cedbd701e2ef242eb"
+  },
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.5",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.0",
+    "xgboost": "3.2.0",
+    "joblib": "1.5.3",
+    "matplotlib": "3.11.1",
+    "nbformat": "5.10.4",
+    "nbclient": "0.11.0"
+  },
+  "code_hashes": {
+    "__init__.py": "39469b95889ebb563138bc72afdf4a3a7809c331360b5033f9b8473669a7f7d2",
+    "estimators.py": "2a2578f48a42fb2ea0496e15c3fce1eec79e7fc15a6132f9c3827a708333e582",
+    "plots.py": "10abd541eeecb5e513da5df2db36c4d104f37e38b79d173000505b3e31cc12a0",
+    "report.py": "d49a1faafcdf1e7d74ea527ce30718c693617c3c89b4f92e6fcb6ab59aa5ad5c",
+    "study.py": "97556a5d463a14be54cb66bc00a25d9567e01044cecbce992b473df3b52fb361"
+  }
+}
